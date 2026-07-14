@@ -1,7 +1,9 @@
 export default function Home() {
   return (
     <>
-    <h1 className="text-lg">HOME PAGE</h1>
+    <section className="pink_container">
+    <h1 className="heading">pitch your startup, <br /> connect with enterpreneures</h1>
+    </section>
     </>
   )
 }
