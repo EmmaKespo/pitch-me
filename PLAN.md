@@ -9,4 +9,20 @@ which automatically manage the url state and allow form submission while respond
 * in order to submit, account need to be created using next auth by using github  social authentication account will be stored in sanity.io  
 * zod for form validation  
 * after submission startup apper in page immediately
-* use shand cn ui and tailwind css 
+* use shand cn ui and tailwind css  
+
+
+## steps  
+auth.  
+//new terminal
+npm install next-auth@beta  
+npx auth secret  
+//auth.ts
+import NextAuth from "next-auth"
+export const { handlers, signIn, signOut, auth } = NextAuth({
+  providers: [],
+})  
+///app/api/auth/[...nextauth]/route.ts  
+import { handlers } from "@/auth" // Referring to the auth.ts we just created
+export const { GET, POST } = handlers
+
