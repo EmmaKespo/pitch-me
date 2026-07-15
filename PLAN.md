@@ -27,6 +27,9 @@ import { handlers } from "@/auth" // Referring to the auth.ts we just created
 export const { GET, POST } = handlers  
 
 // shadcn ui
+npm install lucide-react tailwind-merge clsx class-variance-authority
+npx shadcn@latest init
+npx shadcn@latest add anycomponent-name-u-want
 
 
 npm install tailwindcss-animate
@@ -39,3 +42,25 @@ $ npm i @tailwindcss/typography
 
 
 
+
+
+
+
+
+//for http protocols for image
+import type { NextConfig } from "next";
+import { hostname } from "os";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+  images: {
+    remotePatterns: [
+      {
+      protocol: "http",
+      hostname: '*'
+      }
+    ]
+  }
+};
+
+export default nextConfig;
