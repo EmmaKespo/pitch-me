@@ -62,7 +62,11 @@ import 'easymde/dist/easymde.min.css // editor looks great
 // extrat schema for type safety
 npx sanity@latest schema extract --path=./sanity/extract.json and create sanity.typegen.json  
 npx sanity@latest typegen generate after typejen.json completed to auto generate ts  
-npx sanity schema extract then  npx sanity typegen generate  update package.json
+npx sanity schema extract then  npx sanity typegen generate  update package.json  
+npm run typegen:watch  
+// sanity live API 
+clear terminal  
+npm i server-only   // making sure a specific modules can only be use for server only
 
 
 

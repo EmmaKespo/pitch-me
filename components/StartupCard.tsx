@@ -1,6 +1,6 @@
 import { formatDate } from '@/lib/utils'
 import { Eye } from 'lucide-react'
-import React from 'react'
+// import React from 'react'
 import Link from 'next/link';
 import Image from 'next/image';
 import { STARTUPS_QUERY_RESULT } from "@/sanity.types"; 
@@ -8,11 +8,8 @@ import { STARTUPS_QUERY_RESULT } from "@/sanity.types";
 // This extracts the exact object type of a single item from the query result array
 export type startupTypeCard = STARTUPS_QUERY_RESULT[number];
 
-
-
-
 const StartupCard = ({ post }: {post: startupTypeCard  }) => {
-    const { _createdAt, views, author, description, image, category, title } = post
+    const { _createdAt, views, author, description, image, category, title, _id } = post
   return (
     <li className='startup-card'>
         <div className='flex-between'>
@@ -31,15 +28,15 @@ const StartupCard = ({ post }: {post: startupTypeCard  }) => {
                     {author?.name}
                    </p>
                 </Link>   
-                <Link href={`/startup/${author?._id}`}>
+                <Link href={`/startup/${_id}`}>
                 <h3 className='text-26-semibold line-clamp-1'>{title}</h3>
                 </Link>
             </div>
-             <Link href={`/user/${author?._id}`}>
+             <Link href={`/user/${_id}`}>
                 <Image src='https://placehold.co/48x48' alt="placeholder" className='rounded-full' width={48}  height={48} />
  </Link> 
         </div>
-        <Link href={`/startup/${author?._id}`}>
+        <Link href={`/startup/${_id}`}>
         <p className='startup-card_desc'>
             {description} 
         </p>
@@ -61,7 +58,7 @@ const StartupCard = ({ post }: {post: startupTypeCard  }) => {
                <p className='text-16-medium'>{category}</p>
             </Link>
          <button className='startup-card_btn' > 
-            <Link href={`/startup/${author?._id}`}>Details</Link>
+            <Link href={`/startup/${_id}`}>Details</Link>
 
          </button>
         </div>

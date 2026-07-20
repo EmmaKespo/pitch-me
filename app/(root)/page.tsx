@@ -2,10 +2,25 @@ import SearchForm from "@/components/SearchForm";
 import StartupCard, { startupTypeCard }  from "@/components/StartupCard";
 import { sanityFetch, SanityLive } from "@/sanity/lib/live";
 import { STARTUPS_QUERY } from "@/sanity/lib/queries";
+import { cacheLife, cacheTag } from "next/cache";
 
-// fecth data
-//const posts = await client.fetch(STARTUPS_QUERY)
-//console.log(JSON.stringify(post, null, 2))
+// 1. ISOLATE FETCH LOGIC INTO A FUNCTION MARKED WITH "use cache"
+async function getCachedPosts(params: { search: string | null }) {
+  "use cache"; // 👈 Explicit directive required here!
+  
+  // Set revalidation time rules
+  cacheLife('minutes');
+  
+  // Bind your cache tag safely inside this data layer
+  cacheTag('startups'); 
+
+  const { data } = (await sanityFetch({ 
+    query: STARTUPS_QUERY, 
+    params 
+  })) as { data: startupTypeCard[] };
+
+  return data || [];
+}
 
 type SearchParams = Promise<{ query?: string }>;
 
@@ -13,13 +28,9 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
   const { query } = await searchParams;
   const params = { search: query || null };
   
-  
-const { data: posts } = (await sanityFetch({ query: STARTUPS_QUERY, params })) as {
-    data: startupTypeCard[];
-  };
+    // Fetch the cached data securely without triggering layout crashes
+  const posts = await getCachedPosts(params)
 
-
-//const { data: posts } = await sanityFetch({ query: STARTUPS_QUERY, params });
   return (
     <>
     <section className="pink_container">
@@ -45,5 +56,5 @@ const { data: posts } = (await sanityFetch({ query: STARTUPS_QUERY, params })) a
   </ul>
     <SanityLive />
     </>
-  )
+  );
 }
