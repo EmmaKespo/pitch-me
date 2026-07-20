@@ -9,11 +9,9 @@ export default function SearchFormReset() {
   };
 
   return (
-    <button type="reset" onClick={reset}>
+       <Link href="/" onClick={reset} className="search-btn text-white-100 flex items-center justify-center">
+      <X className="size-5" />
+    </Link>
 
-      <Link href="/" className="search-btn text-white-100">
-        <X className="size-5" />
-      </Link>
-    </button>
   );
 }

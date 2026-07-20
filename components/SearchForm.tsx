@@ -7,8 +7,8 @@ return (
     <form action="/"  className='search-form'>
         <input 
      
-        name='Query'
-        defaultValue=""
+        name='query'
+        defaultValue={query}
         className='search-input'
         placeholder='Search startups'
         />

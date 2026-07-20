@@ -11,7 +11,6 @@ which automatically manage the url state and allow form submission while respond
 * after submission startup apper in page immediately
 * use shand cn ui and tailwind css  
 
-
 ## steps  
 auth.  
 //new terminal
@@ -39,6 +38,31 @@ $ npm i @tailwindcss/typography
 @import "tailwindcss";
 @tailwind utilities;
 
+//sanity.io  
+npm create sanity@latest -- --project sevk0byv --dataset production --template clean
+
+npm install geist // //import { GeistSans } from 'geist/font/sans'; // Import directly from npm package //  or drop the giest loader remove config and import // // // 1. Corrected local Geist Font definition
+// const geist = localFont({ 
+//   src: './fonts/GeistVF.woff2', 
+//   variable: '--font-sans', // This connects it to Tailwind's font-sans
+//   fallback: ['sans-serif'] 
+// });
+
+
+rm -rf .next //  whenever configuration scripts crash or complain about resolution changes, clear out the stale local compiler data
+
+npm run dev
+npm install next-sanity@canary // for latest sanity update or  
+npm install next-sanity sanity // prefare
+
+npm install sanity-plugin-markdown // to install markdown custom plugin  
+then call it in sanity.config.ts as a function markdownschema()  
+// app/layout.ts
+import 'easymde/dist/easymde.min.css // editor looks great
+// extrat schema for type safety
+npx sanity@latest schema extract --path=./sanity/extract.json and create sanity.typegen.json  
+npx sanity@latest typegen generate after typejen.json completed to auto generate ts  
+npx sanity schema extract then  npx sanity typegen generate  update package.json
 
 
 
@@ -46,8 +70,7 @@ $ npm i @tailwindcss/typography
 
 
 
-
-//for http protocols for image
+//for http protocols for image next.config.ts
 import type { NextConfig } from "next";
 import { hostname } from "os";
 
@@ -56,8 +79,8 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-      protocol: "http",
-      hostname: '*'
+      protocol: "https",
+      hostname: '**'
       }
     ]
   }

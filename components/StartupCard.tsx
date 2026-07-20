@@ -3,9 +3,16 @@ import { Eye } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link';
 import Image from 'next/image';
+import { STARTUPS_QUERY_RESULT } from "@/sanity.types"; 
+
+// This extracts the exact object type of a single item from the query result array
+export type startupTypeCard = STARTUPS_QUERY_RESULT[number];
+
+
+
 
 const StartupCard = ({ post }: {post: startupTypeCard  }) => {
-    const { _createdAt, views, author: { _id, _authorid, name }, descripttion, image, category, title } = post
+    const { _createdAt, views, author, description, image, category, title } = post
   return (
     <li className='startup-card'>
         <div className='flex-between'>
@@ -19,31 +26,42 @@ const StartupCard = ({ post }: {post: startupTypeCard  }) => {
         </div>
         <div className='flex-between mt-5 gap-5'>
             <div className='flex-1'>
-                <Link href={`/user/${_authorid}`}>
+                <Link href={`/user/${author?._id}`}>
                    <p className='text-16-medium line-clamp-1'>
-                    {name}
+                    {author?.name}
                    </p>
                 </Link>   
-                <Link href={`/startup/${_id}`}>
+                <Link href={`/startup/${author?._id}`}>
                 <h3 className='text-26-semibold line-clamp-1'>{title}</h3>
                 </Link>
             </div>
-             <Link href={`/user/${_authorid}`}>
+             <Link href={`/user/${author?._id}`}>
                 <Image src='https://placehold.co/48x48' alt="placeholder" className='rounded-full' width={48}  height={48} />
  </Link> 
         </div>
-        <Link href={`/startup/${_id}`}>
+        <Link href={`/startup/${author?._id}`}>
         <p className='startup-card_desc'>
-            {descripttion}
+            {description} 
         </p>
-        <img src={image} alt='placeholder' className='startup-card_img' />
+<a href={`/startup/${author?._id}`}>
+  <Image 
+    src={image ?? "https://placehold.co"} 
+    alt={title ?? "Startup showcase image"} 
+    className="startup-card_img" 
+    width={600} // Provide a default width matching your CSS design
+    height={400} // Provide a default height matching your CSS design
+    priority={false} // Keeps lazy-loading active
+  />
+</a>
+
+
         </Link>
         <div className='flex-between gap-3 mt-3'>
-            <Link href={`/?query=${category.toLowerCase()}`}>
+            <Link href={`/?query=${category?.toLowerCase()}`}>
                <p className='text-16-medium'>{category}</p>
             </Link>
          <button className='startup-card_btn' > 
-            <Link href={`/startup/${_id}`}>Details</Link>
+            <Link href={`/startup/${author?._id}`}>Details</Link>
 
          </button>
         </div>
