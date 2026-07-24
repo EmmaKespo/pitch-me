@@ -23,7 +23,7 @@ async function cachedPlaylist(slug?: string) {
   cacheLife('minutes');
   //cacheTag(`playlist-${slug}`);
   cacheTag(`playlist-editor-picks`);
-  return await client.fetch(PLAYLIST_BY_SLUG_QUERY, { slugs: 'editor-picks-new'});
+  return await client.fetch(PLAYLIST_BY_SLUG_QUERY, { slug: 'editor-picks-new'});
 }
 
 // 2. PARENT FRAME COMPONENT (No dynamic awaits here, so it never blocks layouts)

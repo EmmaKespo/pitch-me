@@ -5,8 +5,18 @@ import SearchStartup from "@/components/SearchStartup"; // Importing your new co
 import { SanityLive } from "@/sanity/lib/live";
 
 export type SearchParams = Promise<{ query?: string }>; 
- 
-export default async function Home({ searchParams }: { searchParams: SearchParams }) { 
+export default function Home({ searchParams }: { searchParams: SearchParams }) {
+  return (
+    <main>
+      {/* 2. Wrap the component that actually reads the search query inside Suspense */}
+      <Suspense fallback={<p>Searching listings...</p>}>
+        <SearchResult searchParams={searchParams} />
+      </Suspense>
+    </main>
+  );
+}
+
+  async function SearchResult({ searchParams }: { searchParams: SearchParams }) { 
   // 1. Resolve query right away ONLY for the SearchForm input visual value
   const resolvedParams = await searchParams;
   const query = resolvedParams?.query || "";
