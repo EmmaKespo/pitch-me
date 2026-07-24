@@ -13,3 +13,6 @@ export function formatDate(date: string) {
   }); 
 }
 
+export function parseServerActionResponse<t>(response: t){
+  return JSON.parse(JSON.stringify((response)))
+}

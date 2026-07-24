@@ -1,9 +1,10 @@
-import { formatDate } from '@/lib/utils'
+import { cn, formatDate } from '@/lib/utils'
 import { Eye } from 'lucide-react'
 // import React from 'react'
 import Link from 'next/link';
 import Image from 'next/image';
 import { STARTUPS_QUERY_RESULT } from "@/sanity.types"; 
+import { Skeleton } from './ui/skeleton';
 
 // This extracts the exact object type of a single item from the query result array
 export type startupTypeCard = STARTUPS_QUERY_RESULT[number];
@@ -33,7 +34,11 @@ const StartupCard = ({ post }: {post: startupTypeCard  }) => {
                 </Link>
             </div>
              <Link href={`/user/${_id}`}>
-                <Image src='https://placehold.co/48x48' alt="placeholder" className='rounded-full' width={48}  height={48} />
+                <Image src={author?.image ?? "https://placehold.co"}
+                 alt={author?.name ?? "Author profile picture"}
+                 className='rounded-full' 
+                 width={48} 
+                  height={48} />
  </Link> 
         </div>
         <Link href={`/startup/${_id}`}>
@@ -65,6 +70,17 @@ const StartupCard = ({ post }: {post: startupTypeCard  }) => {
      
     </li>
   )
-}
+};
+export const StartupCardSkeleton = () => { 
+  return (
+    <> 
+      {[0, 1, 2, 3, 4].map((index: number) => ( 
+        <li key={cn('skeleton', index)}> 
+          <Skeleton className='startup-card_skeleton' /> 
+        </li> 
+      ))} 
+    </>
+  );
+};
 
 export default StartupCard

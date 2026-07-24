@@ -3,6 +3,7 @@ import "./globals.css";
 import localFont from 'next/font/local'; 
 import { cn } from "@/lib/utils"; 
 import 'easymde/dist/easymde.min.css' 
+import { Toaster } from "@/components/ui/sonner";
 // 1. We removed the missing local Geist configurations completely
 
 const workSans = localFont({ 
@@ -33,7 +34,9 @@ export default function RootLayout({
   return ( 
     // 3. Changed default class directly to system sans-serif fallback strings
     <html lang="en" className={cn("min-h-full font-sans antialiased", workSans.variable)}> 
-      <body className="min-h-screen flex flex-col">{children}</body> 
+      <body className="min-h-screen flex flex-col">{children}
+        <Toaster />
+        </body> 
     </html> 
   ); 
 }

@@ -3,7 +3,10 @@
 import { client } from "@/sanity/lib/client"
 import Pink from "./Pink"
 import { STARTUP_VIEWS_QUERY } from "@/sanity/lib/queries"
-   const View = async ({ id }: { id: string }) => {
+import { writeClient } from "@/sanity/lib/write-client";
+import {  after } from "next/server"
+
+  const View = async ({ id }: { id: string }) => {
   
   const result = await client
     .withConfig({ useCdn: false }) 
@@ -12,7 +15,16 @@ import { STARTUP_VIEWS_QUERY } from "@/sanity/lib/queries"
   // SAFE DESTRUCTURING (Fallback to 0 if data layout hasn't populated yet)
   const totalViews = result?.views ?? 0;
 
-  // TODO: UPDATE VIEWS WHEN SOMEONE SEES IT
+after(async () => {
+  try {
+    await writeClient
+      .patch(id)
+      .set({ views: totalViews + 1 })
+      .commit();
+  } catch (error) {
+    console.error("Failed to update view count in background:", error);
+  }
+});
 
   return (
     <div className="view-container">

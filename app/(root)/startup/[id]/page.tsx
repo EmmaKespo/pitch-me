@@ -1,5 +1,5 @@
 import { client } from '@/sanity/lib/client' 
-import { STARTUP_BY_ID_QUERY } from '@/sanity/lib/queries' 
+import { PLAYLIST_BY_SLUG_QUERY, STARTUP_BY_ID_QUERY } from '@/sanity/lib/queries' 
 import { notFound } from 'next/navigation' 
 import { cacheTag, cacheLife } from 'next/cache'
 import { Suspense } from 'react'
@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { compileMarkdown } from '@/sanity/lib/markdown'
 import { Skeleton } from '@/components/ui/skeleton'
 import View from '@/components/View'
+import StartupCard, { startupTypeCard } from '@/components/StartupCard'
 
 // 1. DATA LAYER CACHE FUNCTION
 async function getCachedPost(id: string) {
@@ -16,6 +17,13 @@ async function getCachedPost(id: string) {
   cacheLife('minutes');
   cacheTag(`startup-${id}`);
   return await client.fetch(STARTUP_BY_ID_QUERY, { id });
+}
+async function cachedPlaylist(slug?: string) {
+  "use cache";
+  cacheLife('minutes');
+  //cacheTag(`playlist-${slug}`);
+  cacheTag(`playlist-editor-picks`);
+  return await client.fetch(PLAYLIST_BY_SLUG_QUERY, { slugs: 'editor-picks-new'});
 }
 
 // 2. PARENT FRAME COMPONENT (No dynamic awaits here, so it never blocks layouts)
@@ -30,10 +38,16 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 // 3. INTERNAL RESOLVER COMPONENT (Safely awaits request metadata)
 async function StartupDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  
-  console.log("Fetching details safely for ID:", { id });
 
-  const post = await getCachedPost(id);
+  //console.log("Fetching details safely for ID:", { id });
+// using parrellel data fectching
+  
+const [post, { select: editorPosts }] = await Promise.all([
+    getCachedPost(id),  cachedPlaylist(),
+])
+ // const post = await getCachedPost(id);
+
+  //const { select: editorPosts } = await cachedPlaylist('editor-picks-new')
 
   if (!post) return notFound();
  
@@ -59,15 +73,15 @@ async function StartupDetails({ params }: { params: Promise<{ id: string }> }) {
            className='flex gap-2 items-center mb-3'
            >
             <Image
-            src={post.author.image}
+            src={post.author?.image || "https://placehold.co" }
             alt="avater"
             width={24}
             height={24}
             className='rounded-full drop-shadow-lg'
             />
             <div>
-              <p className='text-20-medium ' >{post.author.name}</p>
-               <p className='text-16-medium !text-black-300 ' >@{post.author.username}</p>
+              <p className='text-20-medium ' >{post.author?.name}</p>
+               <p className='text-16-medium !text-black-300 ' >@{post.author?.username}</p>
             </div>
            </Link>
            <p className='category-tag'>{post.category}</p>
@@ -85,6 +99,17 @@ async function StartupDetails({ params }: { params: Promise<{ id: string }> }) {
       </div>
       <hr className='divider' />
       {/* TODO: EDITORS STARTUP */}
+      {editorPosts?.lenght > 0 && (
+        <div className='max-w-4xl max-auto'>
+          <p className="text-30-semibold">Editor picks</p>
+          <ul className='mt-7 card_grid-sm'>
+            {editorPosts.map((post: startupTypeCard, i: number) =>
+                <StartupCard key={i} post={post} />    
+            )}
+
+          </ul>
+        </div>
+      )}
 
       <Suspense fallback={<Skeleton className='view_skeleton' /> } >
         <View id={id} />

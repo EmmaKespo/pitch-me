@@ -1,6 +1,7 @@
 import { auth, signIn } from "@/auth";
 import Link from "next/link";
 import LogoutButton from "./LogoutButton";
+import { BadgePlus } from "lucide-react";
 
 export default async function UserProfileMenu() {
   // Safe: This is isolated inside the Suspense boundary declared in Navbar
@@ -11,12 +12,13 @@ export default async function UserProfileMenu() {
       {session && session?.user ? (
         <>
           <Link href="/startup/create">
-            <span>Create</span>
+            <span className="max-sm:hidden">Create</span>
+            <BadgePlus className="size-6 sm:hidden" />
           </Link>
           
           <LogoutButton />
 
-          <Link href={`/user/${session?.user?.id}`}>
+          <Link href={`/user/${session?.id}`}>
             <span>{session?.user?.name}</span>
           </Link>
         </>
