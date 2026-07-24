@@ -10,6 +10,8 @@
 !.yarn/releases
 !.yarn/versions
 
+next-sanity-plan.md
+
 # testing
 /coverage
 
