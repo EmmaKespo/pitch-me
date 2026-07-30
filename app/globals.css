@@ -55,10 +55,10 @@
   /* Screens / Breakpoints */
   --breakpoint-xs: 475px;
 
-  /* Theme Colors */
+  /* The
+  --color-secondary: #FBE843;me Colors */
   --color-primary-100: #FFE8F0;
   --color-primary: #EE2B69;
-  --color-secondary: #FBE843;
 
   --color-black-100: #333333;
   --color-black-200: #141413;

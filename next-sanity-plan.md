@@ -1,3 +1,4 @@
+
 * startup list fecth from sanity.io  
 * start up can be searchrd by title or creator name in real time using next form func
 which automatically manage the url state and allow form submission while responding to human event   
@@ -28,8 +29,14 @@ export const { GET, POST } = handlers
 // shadcn ui
 npm install lucide-react tailwind-merge clsx class-variance-authority
 npx shadcn@latest init
-npx shadcn@latest add anycomponent-name-u-want
+npx shadcn@latest add button input textarea sonner   npx shadcn@4.11.0 add toast
 
+// to use markdown on react
+npm i @uiw/react-md-editor
+
+//sluglify 
+create meaningfull slug for each post 
+npm i slugify
 
 npm install tailwindcss-animate
 $ npm i @tailwindcss/typography
@@ -68,10 +75,13 @@ npm run typegen:watch
 clear terminal  
 npm i server-only   // making sure a specific modules can only be use for server only
 
+// to convert markdown into a html string 
+npm install markdown-it
+// shadcn skeleton for suspends fallback
+npx shadcn@latest add skeleton
 
-
-
-
+// sanity write client for client to edit and post information
+create token and insert into .env
 
 
 //for http protocols for image next.config.ts
