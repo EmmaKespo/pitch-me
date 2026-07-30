@@ -14,7 +14,8 @@
   "overrides": {
     "react": "$react",
     "react-dom": "$react-dom",
-    "next": "$next"
+    "next": "$next",
+    "@sanity/ui": "$@sanity/ui"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

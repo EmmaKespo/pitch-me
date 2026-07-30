@@ -17,7 +17,8 @@ const nextConfig: NextConfig = {
   devIndicators: {
     position: 'bottom-right', 
   },
-  experimental: {}, 
+   experimental: {
+  }, 
 };
 
 export default withSentryConfig(nextConfig, {
